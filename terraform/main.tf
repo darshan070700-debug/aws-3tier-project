@@ -28,3 +28,11 @@ module "database" {
   db_username           = module.security.db_username
   db_password           = module.security.db_password
 }
+
+module "observability" {
+  source        = "./modules/observability"
+  project_name  = var.project_name
+  asg_name      = module.compute.asg_name
+  db_identifier = module.database.db_identifier
+  alert_email   = var.alert_email
+}

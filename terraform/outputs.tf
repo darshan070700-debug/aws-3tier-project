@@ -25,3 +25,7 @@ output "db_secret_arn" {
 output "db_endpoint" {
   value = module.database.db_endpoint
 }
+
+output "sns_topic_arn" {
+  value = module.observability.sns_topic_arn
+}
