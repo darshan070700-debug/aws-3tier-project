@@ -21,3 +21,7 @@ output "alb_dns_name" {
 output "db_secret_arn" {
   value = module.security.db_secret_arn
 }
+
+output "db_endpoint" {
+  value = module.database.db_endpoint
+}

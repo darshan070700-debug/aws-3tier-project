@@ -19,3 +19,12 @@ module "compute" {
   app_sg_id                 = module.security.app_sg_id
   app_instance_profile_name = module.security.app_instance_profile_name
 }
+
+module "database" {
+  source                = "./modules/database"
+  project_name          = var.project_name
+  private_db_subnet_ids = module.network.private_db_subnet_ids
+  db_sg_id              = module.security.db_sg_id
+  db_username           = module.security.db_username
+  db_password           = module.security.db_password
+}
