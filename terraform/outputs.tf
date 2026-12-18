@@ -13,3 +13,11 @@ output "private_app_subnet_ids" {
 output "private_db_subnet_ids" {
   value = module.network.private_db_subnet_ids
 }
+
+output "alb_dns_name" {
+  value = module.compute.alb_dns_name
+}
+
+output "db_secret_arn" {
+  value = module.security.db_secret_arn
+}
